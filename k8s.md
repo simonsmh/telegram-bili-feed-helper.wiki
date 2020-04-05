@@ -24,7 +24,7 @@ items:
         containers:
         - env:
           - name: TOKEN
-            value: 1143026161:AAEbVpZIKErt0mHTklW1RX2h5w9EzLBhVHw
+            value: 
           image: simonsmh/telegram-bili-feed-helper:latest
           imagePullPolicy: Always
           name: telegram-bili-feed-helper
