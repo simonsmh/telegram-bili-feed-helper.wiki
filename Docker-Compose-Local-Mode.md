@@ -23,9 +23,18 @@ services:
       API_BASE_URL: "http://telegram-bot-api:8081/bot"
       API_BASE_FILE_URL: "http://telegram-bot-api:8081/file/bot"
       LOCAL_TEMP_FILE_PATH: "/var/lib/telegram-bot-api/.tmp/"
+      ### BEGIN: Cache
       # REDIS_URL:
       # DATABASE_URL:
       # FILE_TABLE: "file"
+      ### END: Cache
+      ### BEGIN: Bilibili Cookie
+      # SESSDATA:
+      # BILI_JCT:
+      # BUVID3:
+      # DEDEUSERID:
+      # AC_TIME_VALUE:
+      ### END: Bilibili Cookie
     volumes:
       - telegram-bot-api-data:/var/lib/telegram-bot-api
     restart: always
