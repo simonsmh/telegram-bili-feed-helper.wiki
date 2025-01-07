@@ -23,6 +23,8 @@ services:
       API_BASE_URL: "http://telegram-bot-api:8081/bot"
       API_BASE_FILE_URL: "http://telegram-bot-api:8081/file/bot"
       LOCAL_TEMP_FILE_PATH: "/var/lib/telegram-bot-api/.tmp/"
+      VIDEO_CODEC: "avc"
+      VIDEO_SIZE_LIMIT: 200000000
       ### BEGIN: Cache
       # REDIS_URL:
       # DATABASE_URL:
