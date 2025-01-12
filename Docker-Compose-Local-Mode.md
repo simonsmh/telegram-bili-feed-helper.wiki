@@ -1,34 +1,8 @@
-```
 version: "3.8"
 
 services:
-  warp:
-    image: caomingjun/warp
-    restart: always
-    ports:
-      - '1080:1080'
-    environment:
-      - WARP_SLEEP=2
-    cap_add:
-      - NET_ADMIN
-    sysctls:
-      - net.ipv6.conf.all.disable_ipv6=0
-      - net.ipv4.conf.all.src_valid_mark=1
-    volumes:
-      - warp-data:/var/lib/cloudflare-warp
-
   redis:
     image: redis:latest
-    restart: always
-
-  postgres:
-    image: postgres:latest
-    environment:
-      POSTGRES_DB: bilifeedbot
-      POSTGRES_USER: bilifeedbot
-      POSTGRES_PASSWORD: bilifeedbot
-    volumes:
-      - postgres-data:/var/lib/postgresql/data
     restart: always
 
   telegram-bot-api:
@@ -53,7 +27,7 @@ services:
       API_BASE_FILE_URL: "http://telegram-bot-api:8081/file/bot"
       LOCAL_TEMP_FILE_PATH: "/var/lib/telegram-bot-api/.tmp/"
       REDIS_URL: "redis://redis:6379"
-      DATABASE_URL: "postgres://bilifeedbot:bilifeedbot@postgres:5432/bilifeedbot"
+      # DATABASE_URL: "postgres://bilifeedbot:bilifeedbot@postgres:5432/bilifeedbot"
       # VIDEO_CODEC: "avc"
       # VIDEO_SIZE_LIMIT: 200000000
       # FILE_TABLE: "file"
@@ -69,7 +43,32 @@ services:
       - telegram-bot-api-data:/var/lib/telegram-bot-api
     restart: always
 
+    # warp:
+    #   image: caomingjun/warp
+    #   restart: always
+    #   ports:
+    #     - '1080:1080'
+    #   environment:
+    #     - WARP_SLEEP=2
+    #   cap_add:
+    #     - NET_ADMIN
+    #   sysctls:
+    #     - net.ipv6.conf.all.disable_ipv6=0
+    #     - net.ipv4.conf.all.src_valid_mark=1
+    #   volumes:
+    #     - warp-data:/var/lib/cloudflare-warp
+
+    # postgres:
+    #   image: postgres:latest
+    #   environment:
+    #     POSTGRES_DB: bilifeedbot
+    #     POSTGRES_USER: bilifeedbot
+    #     POSTGRES_PASSWORD: bilifeedbot
+    #   volumes:
+    #     - postgres-data:/var/lib/postgresql/data
+    #   restart: always
+
 volumes:
-  warp-data:
-  postgres-data:
+  # warp-data:
+  # postgres-data:
   telegram-bot-api-data:
