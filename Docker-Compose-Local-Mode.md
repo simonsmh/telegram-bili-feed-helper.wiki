@@ -1,9 +1,20 @@
+```
 version: "3.8"
 
 services:
   redis:
     image: redis:latest
     restart: always
+
+  # postgres:
+  #   image: postgres:latest
+  #   environment:
+  #     POSTGRES_DB: bilifeedbot
+  #     POSTGRES_USER: bilifeedbot
+  #     POSTGRES_PASSWORD: bilifeedbot
+  #   volumes:
+  #     - postgres-data:/var/lib/postgresql/data
+  #   restart: always
 
   telegram-bot-api:
     image: aiogram/telegram-bot-api:latest
@@ -43,30 +54,24 @@ services:
       - telegram-bot-api-data:/var/lib/telegram-bot-api
     restart: always
 
-    # warp:
-    #   image: caomingjun/warp
-    #   restart: always
-    #   ports:
-    #     - '1080:1080'
-    #   environment:
-    #     - WARP_SLEEP=2
-    #   cap_add:
-    #     - NET_ADMIN
-    #   sysctls:
-    #     - net.ipv6.conf.all.disable_ipv6=0
-    #     - net.ipv4.conf.all.src_valid_mark=1
-    #   volumes:
-    #     - warp-data:/var/lib/cloudflare-warp
-
-    # postgres:
-    #   image: postgres:latest
-    #   environment:
-    #     POSTGRES_DB: bilifeedbot
-    #     POSTGRES_USER: bilifeedbot
-    #     POSTGRES_PASSWORD: bilifeedbot
-    #   volumes:
-    #     - postgres-data:/var/lib/postgresql/data
-    #   restart: always
+  # warp:
+  #   image: caomingjun/warp
+  #   device_cgroup_rules:
+  #   - 'c 10:200 rwm'
+  #   ports:
+  #     - '1080:1080'
+  #   environment:
+  #     - WARP_SLEEP=2
+  #   cap_add:
+  #     - MKNOD
+  #     - AUDIT_WRITE
+  #     - NET_ADMIN
+  #   sysctls:
+  #     - net.ipv6.conf.all.disable_ipv6=0
+  #     - net.ipv4.conf.all.src_valid_mark=1
+  #   volumes:
+  #     - warp-data:/var/lib/cloudflare-warp
+  #   restart: always
 
 volumes:
   # warp-data:
