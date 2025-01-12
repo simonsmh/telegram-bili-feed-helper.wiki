@@ -54,14 +54,17 @@ services:
       - telegram-bot-api-data:/var/lib/telegram-bot-api
     restart: always
 
+  # !!!warp should in proxy mode!!!
   # warp:
   #   image: caomingjun/warp
-  #   device_cgroup_rules:
-  #   - 'c 10:200 rwm'
+  # !!!DO NOT USE tun mode!!!
+  #   #device_cgroup_rules:
+  #   #- 'c 10:200 rwm'
   #   ports:
   #     - '1080:1080'
   #   environment:
   #     - WARP_SLEEP=2
+  #     - GOST_ARGS=-L :1080 -F=127.0.0.1:40000
   #   cap_add:
   #     - MKNOD
   #     - AUDIT_WRITE
