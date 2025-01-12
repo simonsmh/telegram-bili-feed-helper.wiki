@@ -2,12 +2,26 @@
 version: "3.8"
 
 services:
+  redis:
+    image: redis:latest
+    restart: always
+
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_DB: bilifeedbot
+      POSTGRES_USER: bilifeedbot
+      POSTGRES_PASSWORD: bilifeedbot
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    restart: always
+
   telegram-bot-api:
     image: aiogram/telegram-bot-api:latest
     environment:
       TELEGRAM_LOCAL: 1
-      TELEGRAM_API_ID:
-      TELEGRAM_API_HASH:
+      TELEGRAM_API_ID: ""
+      TELEGRAM_API_HASH: ""
       # TELEGRAM_STAT: 1
       # TELEGRAM_VERBOSITY: 2
     volumes:
@@ -23,13 +37,11 @@ services:
       API_BASE_URL: "http://telegram-bot-api:8081/bot"
       API_BASE_FILE_URL: "http://telegram-bot-api:8081/file/bot"
       LOCAL_TEMP_FILE_PATH: "/var/lib/telegram-bot-api/.tmp/"
-      VIDEO_CODEC: "avc"
-      VIDEO_SIZE_LIMIT: 200000000
-      ### BEGIN: Cache
-      # REDIS_URL:
-      # DATABASE_URL:
+      REDIS_URL: "redis://redis:6379"
+      DATABASE_URL: "postgres://bilifeedbot:bilifeedbot@postgres:5432/bilifeedbot"
+      # VIDEO_CODEC: "avc"
+      # VIDEO_SIZE_LIMIT: 200000000
       # FILE_TABLE: "file"
-      ### END: Cache
       ### BEGIN: Bilibili Cookie
       # SESSDATA:
       # BILI_JCT:
@@ -42,4 +54,5 @@ services:
     restart: always
 
 volumes:
+  postgres-data:
   telegram-bot-api-data:
