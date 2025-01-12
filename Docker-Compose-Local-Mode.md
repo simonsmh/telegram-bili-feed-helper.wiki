@@ -2,6 +2,21 @@
 version: "3.8"
 
 services:
+  warp:
+    image: caomingjun/warp
+    restart: always
+    ports:
+      - '1080:1080'
+    environment:
+      - WARP_SLEEP=2
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      - net.ipv6.conf.all.disable_ipv6=0
+      - net.ipv4.conf.all.src_valid_mark=1
+    volumes:
+      - warp-data:/var/lib/cloudflare-warp
+
   redis:
     image: redis:latest
     restart: always
@@ -49,10 +64,12 @@ services:
       # DEDEUSERID:
       # AC_TIME_VALUE:
       ### END: Bilibili Cookie
+      # HTTP_PROXY: "http://warp:1080"
     volumes:
       - telegram-bot-api-data:/var/lib/telegram-bot-api
     restart: always
 
 volumes:
+  warp-data:
   postgres-data:
   telegram-bot-api-data:
