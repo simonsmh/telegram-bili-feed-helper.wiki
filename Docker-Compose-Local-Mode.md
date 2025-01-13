@@ -49,7 +49,7 @@ services:
       # DEDEUSERID:
       # AC_TIME_VALUE:
       ### END: Bilibili Cookie
-      # HTTP_PROXY: "http://warp:1080"
+      # FILE_PROXY: "http://warp:1080"
     volumes:
       - telegram-bot-api-data:/var/lib/telegram-bot-api
     restart: always
