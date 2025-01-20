@@ -5,6 +5,8 @@ services:
   redis:
     image: redis:latest
     restart: always
+    volumes:
+      - redis-data:/data
 
   # postgres:
   #   image: postgres:latest
@@ -36,7 +38,7 @@ services:
       DOMAIN: "http://telegram-bili-feed-helper:9000/"
       API_BASE_URL: "http://telegram-bot-api:8081/bot"
       API_BASE_FILE_URL: "http://telegram-bot-api:8081/file/bot"
-      LOCAL_TEMP_FILE_PATH: "/var/lib/telegram-bot-api/.tmp/"
+      LOCAL_TEMP_FILE_PATH: "/var/lib/telegram-bot-api"
       REDIS_URL: "redis://redis:6379"
       # DATABASE_URL: "postgres://bilifeedbot:bilifeedbot@postgres:5432/bilifeedbot"
       # VIDEO_CODEC: "avc"
@@ -77,6 +79,7 @@ services:
   #   restart: always
 
 volumes:
-  # warp-data:
+  redis-data:
   # postgres-data:
   telegram-bot-api-data:
+  # warp-data:
