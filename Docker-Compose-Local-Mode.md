@@ -45,6 +45,7 @@ services:
       # VIDEO_SIZE_LIMIT: 200000000
       # FILE_TABLE: "file"
       ### BEGIN: Bilibili Cookie
+      # FORCE_REFRESH_COOKIE: 1 when updating the stack
       # SESSDATA:
       # BILI_JCT:
       # BUVID3:
