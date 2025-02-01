@@ -1,3 +1,4 @@
+APIG with None
 ```js
 exports.handler = async (event, context) => {
     let target_url = event.pathParameters[""];
