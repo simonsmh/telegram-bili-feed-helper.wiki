@@ -21,7 +21,7 @@ exports.handler = async (event, context) => {
     const response = await fetch(target_url, { headers: header });
     const data = await response.json();
     const output = {
-        statusCode: 200,
+        statusCode: response.status,
         headers: {
             "Content-Type": "application/json",
         },
