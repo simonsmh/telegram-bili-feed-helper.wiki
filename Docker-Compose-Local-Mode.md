@@ -53,6 +53,7 @@ services:
       # AC_TIME_VALUE:
       ### END: Bilibili Cookie
       # FILE_PROXY: "http://warp:1080"
+      UPOS_DOMAIN: upos-sz-mirroraliov.bilivideo.com
     volumes:
       - telegram-bot-api-data:/var/lib/telegram-bot-api
     restart: always
